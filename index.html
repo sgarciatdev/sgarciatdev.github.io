@@ -132,7 +132,7 @@ function add(parent,tag,text=''){
 function openPanel(title,description){
   find('#heading').textContent=title;bodyText.replaceChildren();add(bodyText,'p',description);modal.showModal();modal.scrollTop=0;
 }
-find('#bio').onclick=()=>{openPanel('Sobre mí',about);const portrait=new Image();portrait.className='retrato';portrait.alt='Sergio García';portrait.src='retrato.png';bodyText.prepend(portrait);if(cv)add(bodyText,'a','Currículum (PDF)').href=cv};
+find('#bio').onclick=()=>{openPanel('Sobre mí',about);if(cv)add(bodyText,'a','Currículum (PDF)').href=cv};
 find('#contact').onclick=()=>{openPanel('Contacto',email?'':'El correo de contacto estará disponible próximamente.');if(email)add(bodyText,'a',email).href='mailto:'+email};
 function photo(parent,image){const el=add(parent,'img');el.src=image.src;el.alt=image.alt;el.loading='lazy'}
 projects.forEach((project,index)=>{
